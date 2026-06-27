@@ -1,0 +1,19 @@
+{
+  "version": 2,
+  "framework": null,
+  "devCommand": "node --version",
+  "rewrites": [
+    { "source": "/api/auth/:action", "destination": "/api/auth?action=:action" },
+    { "source": "/api/bot/:action",  "destination": "/api/bot?action=:action" },
+    { "source": "/api/notifications/:action", "destination": "/api/notifications?action=:action" },
+    { "source": "/auth/telegram-verify", "destination": "/api/auth?action=telegram-verify&:query*" },
+    { "source": "/login",            "destination": "/public/login.html" },
+    { "source": "/dashboard",        "destination": "/public/dashboard.html" },
+    { "source": "/link-telegram",    "destination": "/public/link-telegram.html" }
+  ],
+  "functions": {
+    "api/*.js": {
+      "maxDuration": 30
+    }
+  }
+}
